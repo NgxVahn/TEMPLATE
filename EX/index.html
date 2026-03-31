@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý nhân sự</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__brand">
+        <h1 class="site-header__title">Quản lý nhân sự</h1>
+        <nav class="site-nav" aria-label="Điều hướng chính">
+          <a href="#">Trang chủ</a>
+          <a href="#">Liên hệ</a>
+        </nav>
+      </div>
+      <div class="site-header__search">
+        <input
+          type="search"
+          id="tim-kiem"
+          placeholder="Tìm kiếm..."
+          autocomplete="off"
+          aria-label="Tìm kiếm"
+        />
+        <button type="button" class="btn-search" id="btn-tim">Tìm</button>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <div class="page-toolbar">
+        <h2>Danh sách nhân sự</h2>
+        <button type="button" class="btn-primary" id="btn-them-moi">
+          + Thêm mới
+        </button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ tên</th>
+              <th>Email</th>
+              <th>Số điện thoại</th>
+              <th>Vị trí</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="bang-body"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Pop-up form -->
+    <div
+      class="modal-backdrop"
+      id="modal-nhan-su"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-tieu-de"
+    >
+      <div class="modal">
+        <div class="modal__header">
+          <h3 id="modal-tieu-de">Thêm nhân sự mới</h3>
+          <button
+            type="button"
+            class="modal__close"
+            id="btn-dong-modal"
+            aria-label="Đóng"
+          >
+            &times;
+          </button>
+        </div>
+        <form id="form-nhan-su" novalidate>
+          <div class="modal__body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="hoTen">Họ tên</label>
+                <input
+                  type="text"
+                  id="hoTen"
+                  name="hoTen"
+                  maxlength="30"
+                  minlength="1"
+                  required
+                  autocomplete="name"
+                  placeholder="Nhập họ tên"
+                />
+                <span class="field-error" id="err-hoTen" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="email@example.com"
+                />
+                <span class="field-error" id="err-email" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="soDienThoai">Số điện thoại</label>
+                <input
+                  type="tel"
+                  id="soDienThoai"
+                  name="soDienThoai"
+                  inputmode="numeric"
+                  pattern="[0-9]{10}"
+                  minlength="10"
+                  maxlength="10"
+                  required
+                  autocomplete="tel"
+                  placeholder="10 chữ số"
+                />
+                <span
+                  class="field-error"
+                  id="err-soDienThoai"
+                  role="alert"
+                ></span>
+              </div>
+              <div class="form-group">
+                <label for="viTri">Vị trí</label>
+                <select id="viTri" name="viTri" required>
+                  <option value="">-- Chọn vị trí --</option>
+                  <option value="Nhân viên">Nhân viên</option>
+                  <option value="Quản lý">Quản lý</option>
+                  <option value="Giám đốc">Giám đốc</option>
+                </select>
+                <span class="field-error" id="err-viTri" role="alert"></span>
+              </div>
+              <fieldset class="form-group form-group--full form-fieldset">
+                <legend class="form-fieldset__legend">Giới tính</legend>
+                <div class="radio-row">
+                  <label>
+                    <input type="radio" name="gioiTinh" value="Nam" required />
+                    Nam
+                  </label>
+                  <label>
+                    <input type="radio" name="gioiTinh" value="Nữ" />
+                    Nữ
+                  </label>
+                </div>
+                <span
+                  class="field-error"
+                  id="err-gioiTinh"
+                  role="alert"
+                ></span>
+              </fieldset>
+            </div>
+          </div>
+          <div class="modal__footer">
+            <button type="button" class="btn-cancel" id="btn-huy">Hủy</button>
+            <button type="submit" class="btn-save">Lưu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
